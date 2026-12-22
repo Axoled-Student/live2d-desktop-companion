@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live2D 桌面夥伴 — 控制中心</title>
+  <link rel="stylesheet" href="studio.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">✨</div>
+        <div>
+          <div class="brand-title">Live2D 夥伴</div>
+          <div class="brand-sub">Windows 桌面控制中心</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="models">📦 模型庫 &amp; 匯入</button>
+        <button class="nav-btn" data-tab="actions">🤪 奇葩動作 &amp; 互動</button>
+        <button class="nav-btn" data-tab="outfit">👗 自由穿搭 &amp; 木偶</button>
+        <button class="nav-btn" data-tab="ai">🤖 AI 聊天 &amp; 設定</button>
+        <button class="nav-btn" data-tab="window">🖥️ 視窗模式 &amp; API</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-stop-all" class="btn danger full">⏹️ 恢復正常姿勢</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- TAB 1: MODELS -->
+      <section class="tab-panel active" id="tab-models">
+        <div class="panel-header">
+          <h2>模型庫 &amp; 無限制匯入</h2>
+          <p>支援任意 Cubism 2 (.model.json) 與 Cubism 3/4/5 (.model3.json) 模型，完全無數量與來源限制。</p>
+        </div>
+
+        <div id="studio-dropzone" class="dropzone">
+          <div class="dropzone-icon">📥</div>
+          <div class="dropzone-text">把任何 Live2D 的 <strong>.zip</strong> 壓縮檔或 <strong>模型資料夾</strong> 拖曳到這裡</div>
+          <div class="btn-row">
+            <button id="btn-import-zip" class="btn primary">匯入 ZIP 壓縮檔</button>
+            <button id="btn-import-folder" class="btn">匯入模型資料夾</button>
+            <button id="btn-import-file" class="btn">選擇 .model3.json</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>從網址匯入 (直接貼 .model3.json / .model.json / .zip 網址)</h3>
+          <div class="form-row">
+            <input id="import-url-input" type="text" placeholder="https://.../model.model3.json 或 .zip" />
+            <input id="import-url-name" type="text" placeholder="自訂名稱 (選填)" style="max-width: 170px;" />
+            <button id="btn-import-url" class="btn primary">匯入網址</button>
+          </div>
+          <div id="import-status" class="status-msg"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>已安裝的模型 (<span id="model-count">0</span>)</h3>
+          </div>
+          <div id="model-grid" class="model-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: WACKY ACTIONS -->
+      <section class="tab-panel" id="tab-actions">
+        <div class="panel-header">
+          <h2>奇葩動作 &amp; 桌面互動</h2>
+          <p>所有動作皆以程式即時驅動，適用於任何匯入的 Live2D 模型！</p>
+        </div>
+
+        <div class="card">
+          <h3>一鍵觸發奇葩動作</h3>
+          <div class="action-grid" id="studio-action-grid">
+            <button class="action-card" data-action="spin"><span>🌀</span><strong>瘋狂旋轉</strong><small>360° 翻滾</small></button>
+            <button class="action-card" data-action="bounce"><span>🦘</span><strong>彈跳蹦床</strong><small>彈性起飛</small></button>
+            <button class="action-card" data-action="shake"><span>😱</span><strong>靈魂震動</strong><small>驚恐發抖</small></button>
+            <button class="action-card" data-action="rave"><span>💃</span><strong>霓虹蹦迪</strong><small>彩虹熱舞</small></button>
+            <button class="action-card" data-action="headbang"><span>🤘</span><strong>瘋狂點頭</strong><small>金屬搖滾</small></button>
+            <button class="action-card" data-action="dvd"><span>📺</span><strong>DVD 撞牆</strong><small>全螢幕反彈</small></button>
+            <button class="action-card" data-action="gravity"><span>🪂</span><strong>重力丟飛</strong><small>掉落彈地</small></button>
+            <button class="action-card" data-action="chase"><span>🏃</span><strong>追逐滑鼠</strong><small>跨螢幕追你</small></button>
+            <button class="action-card" data-action="flee"><span>💨</span><strong>逃離滑鼠</strong><small>抓不到我</small></button>
+            <button class="action-card" data-action="giant"><span>🦖</span><strong>巨大化</strong><small>佔領桌面</small></button>
+            <button class="action-card" data-action="tiny"><span>🐜</span><strong>縮小化</strong><small>迷你桌寵</small></button>
+            <button class="action-card" data-action="sleep"><span>😴</span><strong>摸魚睡覺</strong><small>閉眼 Zzz</small></button>
+            <button class="action-card" data-action="peek"><span>👀</span><strong>邊緣偷看</strong><small>躲螢幕邊邊</small></button>
+            <button class="action-card" data-action="glitch"><span>🤪</span><strong>崩壞扭曲</strong><small>混沌模式</small></button>
+            <button class="action-card reset" data-action="reset"><span>⏹️</span><strong>恢復正常</strong><small>停止所有動作</small></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>互動開關</h3>
+          <div class="toggle-grid">
+            <label class="toggle-item"><input type="checkbox" id="chk-eye-tracking" /> <span>👀 全局眼球 / 頭部追蹤滑鼠 (跨視窗有效)</span></label>
+            <label class="toggle-item"><input type="checkbox" id="chk-throw-physics" /> <span>💫 拖曳甩出物理彈跳 (快速拖曳放開會飛出去)</span></label>
+            <label class="toggle-item"><input type="checkbox" id="chk-idle-chatter" /> <span>💬 待機隨機碎碎念氣泡</span></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>讓牠直接說話 (支援 [ACTION:rave] 等標籤)</h3>
+          <div class="form-row">
+            <input id="say-input" type="text" placeholder="輸入文字，例如：[ACTION:bounce] 哈囉主人！" />
+            <button id="btn-say-send" class="btn primary">顯示氣泡</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: OUTFIT & PUPPET -->
+      <section class="tab-panel" id="tab-outfit">
+        <div class="panel-header">
+          <h2>自由穿搭 &amp; Live2D 木偶控制</h2>
+          <p>即時切換虛擬飾品、視覺濾鏡、模型表情/動作、服裝部件開關與所有 Live2D 骨骼參數。</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>頭飾 / 虛擬配件</h3>
+            <div class="chip-group" id="accessory-chips">
+              <button class="chip" data-acc="none">無</button>
+              <button class="chip" data-acc="crown">👑 皇冠</button>
+              <button class="chip" data-acc="sunglasses">🕶️ 墨鏡</button>
+              <button class="chip" data-acc="halo">😇 光環</button>
+              <button class="chip" data-acc="party">🎉 派對帽</button>
+              <button class="chip" data-acc="catEars">🐱 貓耳</button>
+              <button class="chip" data-acc="sparkle">✨ 星光</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>視覺穿搭濾鏡</h3>
+            <div class="chip-group" id="filter-chips">
+              <button class="chip" data-filter="none">原色</button>
+              <button class="chip" data-filter="neon">🌌 霓虹</button>
+              <button class="chip" data-filter="cyberpunk">⚡ 賽博龐克</button>
+              <button class="chip" data-filter="rainbow">🌈 彩虹變色</button>
+              <button class="chip" data-filter="retro">🎞️ 復古</button>
+              <button class="chip" data-filter="pastel">🌸 粉彩</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>表情切換 (Expressions)</h3>
+            <div id="expression-list" class="chip-group"><span class="muted">載入中…</span></div>
+          </div>
+
+          <div class="card">
+            <h3>內建動作 (Motions)</h3>
+            <div id="motion-list" class="chip-group"><span class="muted">載入中…</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>服裝 / 部件透明度開關 (Parts)</h3>
+            <div class="inline-controls">
+              <input id="part-search" type="text" placeholder="搜尋部件 ID..." class="mini-input" />
+              <button id="btn-reset-parts" class="btn small">全部還原</button>
+            </div>
+          </div>
+          <div id="parts-list" class="scroll-list"><span class="muted">此模型無可切換部件或尚未載入</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Live2D 木偶參數即時控制 (Parameters)</h3>
+            <div class="inline-controls">
+              <input id="param-search" type="text" placeholder="搜尋參數 (如 Angle / Eye / Mouth)..." class="mini-input" />
+              <button id="btn-reset-params" class="btn small">重置全部參數</button>
+            </div>
+          </div>
+          <div id="params-list" class="scroll-list"><span class="muted">等待模型回報參數…</span></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: AI CHAT & SETTINGS -->
+      <section class="tab-panel" id="tab-ai">
+        <div class="panel-header">
+          <h2>AI 聊天 &amp; 連線設定</h2>
+          <p>支援 OpenAI、OpenRouter、Gemini、Claude、本地 Ollama 或無 API Key 離線趣味模式。AI 可直接用動作標籤操控角色！</p>
+        </div>
+
+        <div class="card chat-card">
+          <div id="studio-chat-log" class="chat-log">
+            <div class="chat-msg assistant">嗨！在這裡或直接在桌面雙擊角色都能跟我聊天喔！試著叫我「跳舞」、「DVD 撞牆」或「追滑鼠」～</div>
+          </div>
+          <div class="form-row">
+            <input id="studio-chat-input" type="text" placeholder="跟牠說點什麼，或叫牠做動作..." />
+            <button id="btn-studio-chat-send" class="btn primary">送出</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>AI 服務商設定</h3>
+          <div class="form-grid">
+            <label>
+              <span>服務商 (Provider)</span>
+              <select id="ai-provider">
+                <option value="offline">離線趣味模式 (免 API Key，可執行動作指令)</option>
+                <option value="openai">OpenAI (GPT-4o / 4o-mini)</option>
+                <option value="openrouter">OpenRouter (支援所有模型)</option>
+                <option value="gemini">Google Gemini (OpenAI 相容端點)</option>
+                <option value="anthropic">Anthropic Claude</option>
+                <option value="ollama">本地 Ollama (免費用本機模型)</option>
+                <option value="custom">自訂 OpenAI 相容 API</option>
+              </select>
+            </label>
+            <label>
+              <span>模型名稱 (Model)</span>
+              <input id="ai-model" type="text" placeholder="gpt-4o-mini / llama3.2 / claude-3-5-haiku-latest" />
+            </label>
+            <label class="full-span">
+              <span>API Base URL</span>
+              <input id="ai-base-url" type="text" placeholder="https://api.openai.com/v1" />
+            </label>
+            <label class="full-span">
+              <span>API Key (僅儲存在本機設定檔)</span>
+              <input id="ai-api-key" type="password" placeholder="sk-... (Ollama / 離線模式可留空)" />
+            </label>
+            <label>
+              <span>人設預設 (Persona)</span>
+              <select id="ai-persona">
+                <option value="companion">活潑桌面夥伴 (預設)</option>
+                <option value="tsundere">傲嬌毒舌朋友</option>
+                <option value="catgirl">軟萌貓娘</option>
+                <option value="engineer">工程師結對搭檔</option>
+              </select>
+            </label>
+            <label class="toggle-inline">
+              <input type="checkbox" id="ai-tts-enabled" />
+              <span>🔊 開啟語音朗讀 (TTS + 嘴型同步)</span>
+            </label>
+            <label class="full-span">
+              <span>系統提示詞 (System Prompt)</span>
+              <textarea id="ai-system-prompt" rows="4"></textarea>
+            </label>
+          </div>
+          <div class="btn-row" style="margin-top: 12px;">
+            <button id="btn-save-ai" class="btn primary">儲存 AI 設定</button>
+            <span id="ai-save-status" class="status-msg inline"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: WINDOW & API -->
+      <section class="tab-panel" id="tab-window">
+        <div class="panel-header">
+          <h2>視窗層級模式 &amp; 本機控制 API</h2>
+          <p>自由決定要固定在桌面上、永遠置頂在最上層視窗，或開啟滑鼠穿透模式。</p>
+        </div>
+
+        <div class="card">
+          <h3>視窗固定模式</h3>
+          <div class="mode-grid">
+            <button class="mode-card" data-mode="always-on-top">
+              <strong>📌 置頂在最上層視窗</strong>
+              <small>永遠浮在所有視窗上方，邊寫程式邊互動</small>
+            </button>
+            <button class="mode-card" data-mode="pin-to-desktop">
+              <strong>🖥️ 固定在桌面上</strong>
+              <small>不遮擋工作視窗，同時鎖定在桌面位置</small>
+            </button>
+            <button class="mode-card" data-mode="floating">
+              <strong>🎈 自由浮動模式</strong>
+              <small>一般視窗層級，隨時可自由拖曳與丟飛</small>
+            </button>
+          </div>
+
+          <div class="toggle-grid" style="margin-top: 14px;">
+            <label class="toggle-item"><input type="checkbox" id="chk-locked" /> <span>🔒 鎖定視窗位置 (防止誤拖曳)</span></label>
+            <label class="toggle-item"><input type="checkbox" id="chk-click-through" /> <span>👻 滑鼠完全穿透模式 (可從系統匣右鍵關閉)</span></label>
+            <label class="toggle-item"><input type="checkbox" id="chk-flip-x" /> <span>🪞 水平翻轉角色方向</span></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>大小與透明度</h3>
+          <div class="slider-row">
+            <span>角色縮放 (<strong id="val-scale">1.00x</strong>)</span>
+            <input type="range" id="rng-scale" min="0.4" max="2.2" step="0.05" />
+          </div>
+          <div class="slider-row">
+            <span>透明度 (<strong id="val-opacity">100%</strong>)</span>
+            <input type="range" id="rng-opacity" min="0.2" max="1" step="0.05" />
+          </div>
+          <div class="btn-row" style="margin-top: 10px;">
+            <button class="btn small" data-size="340x440">小視窗 (340×440)</button>
+            <button class="btn small" data-size="420x540">標準 (420×540)</button>
+            <button class="btn small" data-size="560x700">大視窗 (560×700)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>本機 HTTP 控制 API (可讓外部腳本 / AI Agent 控制桌寵)</h3>
+          <p class="muted" id="api-url-info">伺服器位址載入中…</p>
+          <pre id="api-examples" class="code-box"></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="studio.js"></script>
+</body>
+</html>

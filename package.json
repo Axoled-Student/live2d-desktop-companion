@@ -1,0 +1,50 @@
+{
+  "name": "live2d-desktop-companion",
+  "version": "1.0.0",
+  "description": "Interactive Windows Live2D Desktop Companion with unlimited model import, outfit/part customization, wacky actions, and AI chat control.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable",
+    "build:dir": "electron-builder --win --dir"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.ray.live2d.companion",
+    "productName": "Live2D Desktop Companion",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/models",
+        "to": "models"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "Live2D-Desktop-Companion-Windows-x64.exe"
+    }
+  }
+}

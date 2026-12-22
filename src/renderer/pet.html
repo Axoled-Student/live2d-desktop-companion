@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live2D Desktop Companion</title>
+  <link rel="stylesheet" href="pet.css" />
+</head>
+<body>
+  <div id="pet-root">
+    <!-- Floating speech bubble -->
+    <div id="speech-bubble" class="interactive-ui hidden">
+      <div id="speech-text"></div>
+      <div class="speech-tail"></div>
+    </div>
+
+    <!-- Particle & virtual accessory overlay -->
+    <div id="fx-layer"></div>
+    <div id="accessory-badge" class="hidden"></div>
+
+    <!-- Live2D PixiJS Canvas -->
+    <canvas id="live2d-canvas"></canvas>
+
+    <!-- Drag & drop model overlay -->
+    <div id="drop-overlay" class="hidden">
+      <div class="drop-box">
+        <div class="drop-icon">📦</div>
+        <div class="drop-title">放開即可匯入 Live2D 模型</div>
+        <div class="drop-sub">支援 .zip / 資料夾 / .model3.json / .model.json</div>
+      </div>
+    </div>
+
+    <!-- Hover quick action dock -->
+    <div id="quick-dock" class="interactive-ui">
+      <button class="dock-btn" id="btn-chat" title="跟 AI 聊天">💬</button>
+      <button class="dock-btn" id="btn-wacky" title="奇葩動作選單">🤪</button>
+      <button class="dock-btn" id="btn-studio" title="控制中心 (模型 / 穿搭 / 設定)">⚙️</button>
+      <button class="dock-btn" id="btn-mode" title="切換置頂 / 固定桌面">📌</button>
+      <button class="dock-btn" id="btn-lock" title="鎖定 / 解鎖位置">🔓</button>
+      <button class="dock-btn" id="btn-reset" title="恢復正常">⏹️</button>
+    </div>
+
+    <!-- Wacky actions quick popup -->
+    <div id="wacky-menu" class="interactive-ui hidden">
+      <div class="wacky-title">奇葩動作快速鍵</div>
+      <div class="wacky-grid">
+        <button data-action="spin">🌀 旋轉</button>
+        <button data-action="bounce">🦘 彈跳</button>
+        <button data-action="shake">😱 震動</button>
+        <button data-action="rave">💃 蹦迪</button>
+        <button data-action="headbang">🤘 點頭</button>
+        <button data-action="dvd">📺 DVD</button>
+        <button data-action="gravity">🪂 重力</button>
+        <button data-action="chase">🏃 追鼠</button>
+        <button data-action="flee">💨 躲鼠</button>
+        <button data-action="giant">🦖 巨大</button>
+        <button data-action="tiny">🐜 縮小</button>
+        <button data-action="sleep">😴 睡覺</button>
+        <button data-action="peek">👀 偷看</button>
+        <button data-action="glitch">🤪 崩壞</button>
+        <button data-action="reset" class="danger">⏹️ 復原</button>
+      </div>
+    </div>
+
+    <!-- Inline quick AI chat bar -->
+    <div id="quick-chat" class="interactive-ui hidden">
+      <input id="chat-input" type="text" placeholder="跟牠聊天或下指令 (如: 跳舞、DVD、追滑鼠)..." autocomplete="off" />
+      <button id="chat-send">送出</button>
+    </div>
+  </div>
+
+  <!-- Local bundled runtimes (100% offline capable) -->
+  <script src="../../assets/vendor/pixi.min.js"></script>
+  <script src="../../assets/vendor/live2d.min.js"></script>
+  <script src="../../assets/vendor/live2dcubismcore.min.js"></script>
+  <script src="../../assets/vendor/pixi-live2d-display.min.js"></script>
+  <script src="pet.js"></script>
+</body>
+</html>
