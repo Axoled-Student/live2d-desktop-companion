@@ -1,0 +1,52 @@
+name: Build & Release Windows Portable EXE
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Ensure Electron binary is installed
+        run: node node_modules/electron/install.js
+
+      - name: Build Windows portable executable
+        run: npm run build
+
+      - name: Create GitHub Release and attach EXE
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Live2D Desktop Companion ${{ github.ref_name }}
+          body: |
+            ## Live2D Desktop Companion for Windows (${{ github.ref_name }})
+
+            Download **`Live2D-Desktop-Companion-Windows-x64.exe`** below and double-click to run — no installation required.
+
+            ### Highlights
+            - **Transparent Frameless Desktop Pet**: Always-on-top, Pin-to-Desktop, Floating, Position Lock, Ghost Click-Through, and System Tray menu
+            - **4 Bundled Live2D Models**: Hiyori, Haru, Mao (Cubism 3/4/5) + Shizuku (Cubism 2)
+            - **Unlimited Model Import**: Drag-and-drop or import any `.zip`, folder, `.model3.json`, `.model.json`, or direct URL
+            - **Outfit & Puppet Controls**: Virtual accessories, visual filters, model expressions/motions, live parts opacity toggles, and all Live2D parameter sliders
+            - **14+ Wacky Actions & Physics**: Spin, bounce, shake, rave dance, headbang, DVD screen bounce, gravity drop, chase/flee cursor, giant/tiny, sleep, edge peek, glitch, drag-and-throw, head-pat hearts, global eye tracking
+            - **AI Chat & Control**: OpenAI, OpenRouter, Gemini, Anthropic Claude, local Ollama, custom OpenAI-compatible endpoints, plus offline fun command mode, `[ACTION:...]` self-control, lip-sync, optional TTS, and local HTTP API (`http://127.0.0.1:23333`)
+          files: |
+            dist/Live2D-Desktop-Companion-Windows-x64.exe
